@@ -1,0 +1,566 @@
+
+/* =================================================================== */
+/* Reseteo básico para evitar problemas de espaciado */
+/* =================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* =================================================================== */
+/* Estilos Generales                          */
+/* =================================================================== */
+html {
+    scroll-behavior: smooth;
+}
+:root {
+    --color-primary: #FF4136; /* Un tono de rojo que va con tu logo */
+    --color-secondary: #0074D9; /* Un tono de azul para contraste */
+    --color-dark: #333;
+    --color-light: #f4f4f4;
+    --font-main: 'Montserrat', sans-serif;
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.6;
+    color: var(--color-dark);
+    background-color: white;
+    overflow-x: hidden; /* Evita el scroll horizontal */
+    
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+}
+
+/* =================================================================== */
+/* Encabezado (Header)                           */
+/* =================================================================== */
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.main-header .logo img {
+    height: 50px;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: #e63946;
+}
+
+/* =================================================================== */
+/* Sección Principal (Hero Section)              */
+/* =================================================================== */
+.hero-section {
+    position: relative;
+    text-align: center;
+    color: white;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1s ease-in-out;
+    margin-bottom: 6rem;
+}
+
+.hero-section img {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    z-index: -1;
+}
+.hero-title {
+    font-size: 3.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    z-index: 1;
+    color: var(--color-primary);
+}
+
+.hero-tagline {
+    color: black;
+    font-size: 1.2rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+/* =================================================================== */
+/* Botones y Enlaces */
+/* =================================================================== */
+.cta-button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    margin-top: 1rem;
+    background-color: var(--color-primary);
+    color: white;
+    font-weight: 700;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #d93d48;
+}
+
+/* =================================================================== */
+/* Sección de Servicios (Services Section)      */
+/* =================================================================== */
+
+.services-grid {
+    text-align: center;
+    padding: 4rem 2rem;
+    background-color: #f8f9fa;
+}
+
+.services-grid h2 {
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.services-grid p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #333;
+}
+
+.solutions-grid {
+        padding: 3rem 1rem;
+        background-size: 400% 400%;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(-45deg, #e63946, #c11a05, #e63946);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes gradient-animation {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+    
+
+
+.grid-container {
+    perspective: 1000px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+
+}
+
+
+.grid-item-container {
+    transform-style: preserve-3d;
+    transition: transform 1s ease-in-out;
+    min-height: 400px; /* Altura mínima para las tarjetas */
+    position: relative;
+    height: 100%; /* Asegura que ocupe el espacio */
+    
+}
+
+/* El efecto de volteo al pasar el cursor sobre el contenedor */
+.grid-item-container:hover {
+    transform: rotateY(180deg);
+}
+
+/* Las caras de la tarjeta */
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.card-front {
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Posiciona y voltea la cara trasera */
+.card-back {
+    transform: rotateY(180deg);
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    /* Estilos del glassmorphism para el reverso */
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card-back h3, .card-back p {
+    color: white;
+}
+
+
+.grid-item {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease-in-out;
+
+}
+
+
+
+
+
+
+
+.grid-item:hover {
+    transform: translateY(-40px);
+}
+
+.grid-item img {
+    max-width: 150px;
+    margin-bottom: 1rem;
+}
+
+.grid-item h2 {
+    font-size: 1.5rem;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.grid-item p {
+    color: white;
+}
+
+/* =================================================================== */
+/* Sección de Presentación (About Us Section)   */
+/* =================================================================== */
+.about-us-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4rem 2rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+
+.about-us-content {
+    max-width: 800px;
+    text-align: center;
+}
+
+.about-us-content h2 {
+    text-shadow: 1px 2px 2px rgba(0, 0, 0, 0.5);
+    font-size: 2.5rem;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.about-us-content p {
+    font-size: 1.1rem;
+    color: black;
+    margin-bottom: 1rem;
+}
+
+/* =================================================================== */
+/* Estilos de la sección del Carrusel */
+/* =================================================================== */
+.creations-carousel {
+    padding: 4rem 2rem;
+    text-align: center;
+}
+
+.creations-carousel h2 {
+    font-size: 2.5rem;
+    color: #e63946;
+    margin-bottom: 0.5rem;
+}
+
+.creations-carousel p {
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+    color: #666;
+}
+
+.carousel-container {
+    max-width: 800px;
+    margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+}
+
+.carousel-slide {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.project-card {
+    flex-shrink: 0;
+    width: 100%;
+    text-align: center;
+    padding: 2rem;
+    box-sizing: border-box;
+    background-color: #fff;
+}
+
+.project-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain; 
+}
+
+.project-card h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin: 0.5rem 0;
+}
+
+.project-card p {
+    font-size: 1rem;
+    color: #777;
+    margin: 0;
+}
+
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+.carousel-nav button {
+    background-color: rgba(0, 0, 0, 0.4);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0.8rem;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-nav button:hover {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.carousel-nav button svg {
+    color: white;
+    width: 24px;
+    height: 24px;
+}
+
+
+/* =================================================================== */
+/* Sección de Contacto                                               */
+/* =================================================================== */
+/* =================================================================== */
+/* Sección de Contacto                                               */
+/* =================================================================== */
+.contact-section {
+    padding: 6rem 2rem;
+    text-align: center;
+    background-color: var(--color-dark); /* Color oscuro del footer */
+    color: white;
+}
+
+.contact-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.contact-section p {
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    color: #f5f2f2;
+}
+
+.contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 3rem;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(0, 0, 0, 0.3); /* Fondo de los campos oscuro */
+    color: white;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.contact-form button {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--color-primary);
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.contact-form button:hover {
+    background-color: #d82b2b;
+    transform: translateY(-2px);
+}
+
+
+/* =================================================================== */
+/* Pie de Página (Footer)                        */
+/* =================================================================== */
+.main-footer {
+    background-color: var(--color-dark);
+    color: white;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.9rem;
+}
+
+/* =================================================================== */
+/* Animaciones y Media Queries                              */
+/* =================================================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (min-width: 1024px) {
+    .grid-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        padding: 1rem;
+    }
+
+    .main-header .logo {
+        margin-bottom: 1rem;
+    }
+
+    .main-header .logo a {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-tagline {
+        font-size: 1rem;
+    }
+
+    .grid-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .grid-item {
+        padding: 1.5rem;
+    }
+
+    .about-us-content h2 {
+        font-size: 2rem;
+    }
+
+    .about-us-content p {
+        font-size: 0.95rem;
+    }
+
+    .main-footer {
+        padding: 1.5rem;
+    }
+
+}

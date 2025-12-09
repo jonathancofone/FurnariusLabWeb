@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis | Furnarius Lab</title>
+  <link rel="stylesheet" href="css/styles.css"> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <script
+  src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.5/dist/dotlottie-wc.js"
+  type="module"></script>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="logo">
+      <a href="index.html">
+        <img src="images/FurnariusLineRedbg.png" alt="Furnarius Lab Logo">
+      </a>
+    </div>
+    <nav class="main-nav">
+      <ul>
+        <li><a href="analisis.html" class="active">Process Analyzer</a></li>
+        <li><a href="index.html#about-us">About Us</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="analizador" style="max-width: 700px; margin: 60px auto; padding: 20px; border-radius: 16px; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+
+      <h2>🤖 Process Analyzer</h2><br>
+      <p>We use language models to detect patterns, bottlenecks, and potential improvements in workflow processes.</p><br>
+      <textarea id="inputText" rows="6" placeholder="Describe your process... e.g., Every time I receive an order by email, I copy the info to the CRM and notify the team on Slack." 
+    style="width:100%; padding:12px; border:1px solid #ccc; border-radius:8px; font-size:1em;"></textarea>
+      <input type="email" id="inputEmail" placeholder="Your email to receive the full report..." required
+    style="width:100%; padding:12px; border:1px solid #ccc; border-radius:8px; font-size:1em; margin-top: 12px;">
+      <button id="analyzeBtn" 
+        style="margin-top:12px; width:100%; padding:12px; background:#e63946; color:#fff; border:none; border-radius:8px; font-size:1em; cursor:pointer;">
+        Analyze process
+      </button>
+
+      <div id="resultContainer" style="margin-top:20px; padding:16px; border-radius:8px; background:#f9fafb; display:none;">
+        <h3 style="margin-bottom:8px;">📊 Result:</h3>
+          <div id="lottieContainer" style="text-align:center; padding: 15px; display:none;">
+
+              <dotlottie-wc
+                id="hornero-animation"
+                src="https://lottie.host/d16d652f-2172-408a-88c9-a8d862d10174/cmOsPP7YZt.json"
+                style="width: 50%; height: 50%; margin: 0 auto;"
+                loop
+                autoplay="false"  ></dotlottie-wc>
+
+              <p style="margin-top:10px; font-weight: bold; color: #333;">Analyzing with Furnarius</p>
+          </div>
+        <pre id="resultText" style="white-space:pre-wrap; font-family:inherit;"></pre>
+        <button id="contactBtn" style="margin-top:15px; width:100%; padding:14px; background:#007bff; color:#fff; border:none; border-radius:8px; font-size:1em; cursor:pointer; display:none;">
+        Let's implement this together
+        </button>
+      </div>
+
+
+    </section>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-content">
+      <p>&copy; 2025 Furnarius Lab. All rights reserved.</p>
+      <p>Contact: furnariuslab@gmail.com</p>
+    </div>
+  </footer>
+
+<script src="js/script.js" defer></script>
+<script src="js/analizadorIA.js" defer></script>
+
+
+</body>
+</html>
